@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aya ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+background: radial-gradient(circle at top,#1f1c2c,#928DAB);
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+color:white;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+padding:50px;
+border-radius:30px;
+width:380px;
+text-align:center;
+box-shadow:0 0 50px rgba(255,0,120,0.4);
+animation:fadeIn 2s ease;
+}
+
+h1{
+font-size:30px;
+margin-bottom:15px;
+}
+
+.highlight{
+color:#ff2e88;
+}
+
+.subtitle{
+opacity:0.8;
+margin-bottom:25px;
+font-size:15px;
+}
+
+button{
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:#ff2e88;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.4s;
+}
+
+button:hover{
+background:white;
+color:#ff2e88;
+transform:scale(1.05);
+}
+
+#message{
+margin-top:25px;
+font-size:15px;
+min-height:80px;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(40px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.heart{
+position:absolute;
+color:#ff2e88;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh) scale(1);}
+to{transform:translateY(-10vh) scale(1.5);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>For <span class="highlight">Aya</span> ❤️</h1>
+<div class="subtitle">The most beautiful chapter of my life ✨</div>
+
+<button onclick="startLove()">Open My Heart 💌</button>
+
+<div id="message"></div>
+</div>
+
+<audio id="music" loop>
+<source src="https://www2.cs.uic.edu/~i101/SoundFiles/CanoninD.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const text = "Aya... From the first moment I saw you, something inside me changed. You became my peace, my happiness, and the reason behind my smile every single day. I don’t just love you… I adore you. ❤️";
+
+let index = 0;
+function startLove(){
+document.getElementById("music").play();
+typeWriter();
+}
+
+function typeWriter(){
+if(index < text.length){
+document.getElementById("message").innerHTML += text.charAt(index);
+index++;
+setTimeout(typeWriter,40);
+}
+}
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>
